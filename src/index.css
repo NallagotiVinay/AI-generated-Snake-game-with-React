@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-[#0a0a0a] text-[#0ff] font-mono selection:bg-[#f0f] selection:text-black;
+  }
+}
+
+@keyframes glitch {
+  0% { text-shadow: 2px 0 #f0f, -2px 0 #0ff; }
+  25% { text-shadow: -2px 0 #f0f, 2px 0 #0ff; }
+  50% { text-shadow: 2px 0 #f0f, -2px 0 #0ff; }
+  75% { text-shadow: -2px 0 #f0f, 2px 0 #0ff; }
+  100% { text-shadow: 2px 0 #f0f, -2px 0 #0ff; }
+}
+
+.glitch-text {
+  animation: glitch 0.3s infinite;
+}
